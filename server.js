@@ -18,15 +18,15 @@
  *   - Subtitle filename-similarity matching endpoint
  */
 
-"use strict";
+import express    from "express";
+import path       from "path";
+import fs         from "fs";
+import os         from "os";
+import crypto     from "crypto";
+import multer     from "multer";
+import WebTorrent from "webtorrent";
 
-const express = require("express");
-const path    = require("path");
-const fs      = require("fs");
-const os      = require("os");
-const crypto  = require("crypto");
-const multer  = require("multer");
-const WebTorrent = require("webtorrent");
+const __dirname = import.meta.dirname;
 
 // ---------------------------------------------------------------------------
 // Config
