@@ -1,0 +1,37 @@
+{
+  "name": "SeedStream",
+
+  // Node 20 LTS — matches the engines field in package.json (>=18)
+  "image": "mcr.microsoft.com/devcontainers/node:20",
+
+  // Forward the Express server port; make it public so the Codespace URL
+  // is shareable with anyone — no GitHub login required to stream.
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "SeedStream",
+      "visibility": "public",
+      "onAutoForward": "openBrowser"
+    }
+  },
+
+  // Install dependencies once when the Codespace is first created.
+  "postCreateCommand": "npm install",
+
+  // Start the server every time the Codespace is (re)started so it's
+  // immediately available without opening a terminal.
+  "postStartCommand": "npm start &",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode"
+      ],
+      "settings": {
+        "editor.formatOnSave": false,
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}
