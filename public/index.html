@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SeedStream</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <span class="logo">SeedStream</span>
+      <span class="tagline">Seed to stream — for content you own or are authorized to access.</span>
+    </div>
+  </header>
+
+  <main class="app">
+
+    <!-- Load torrent panel -->
+    <section class="panel">
+      <h2>Load torrent</h2>
+
+      <label class="label" for="magnetInput">Magnet URI</label>
+      <textarea id="magnetInput" placeholder="Paste magnet:?xt=urn:btih:…"></textarea>
+
+      <div class="row">
+        <button id="loadMagnetBtn">Load Magnet</button>
+        <button id="unloadBtn" class="secondary">Unload</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <label class="label" for="torrentFileInput">Or upload a .torrent file</label>
+      <input id="torrentFileInput" type="file" accept=".torrent,application/x-bittorrent" />
+      <button id="uploadTorrentBtn" class="secondary" style="margin-top:10px">Upload .torrent</button>
+    </section>
+
+    <!-- Status panel -->
+    <section class="panel">
+      <h2>Status</h2>
+      <div id="statusBox" class="status">Idle.</div>
+
+      <div id="progressWrap" class="progress-wrap hidden">
+        <div class="progress-bar-track">
+          <div id="progressBar" class="progress-bar-fill" style="width:0%"></div>
+        </div>
+        <span id="progressLabel" class="progress-label">0%</span>
+      </div>
+
+      <div id="stats" class="stats-grid"></div>
+    </section>
+
+    <!-- Files panel -->
+    <section class="panel">
+      <h2>Files</h2>
+      <div id="autoSelectHint" class="hint hidden"></div>
+      <div id="fileList" class="file-list empty">No torrent loaded.</div>
+    </section>
+
+    <!-- Player panel -->
+    <section class="panel">
+      <h2>Player</h2>
+      <div id="playerInfo" class="muted">Select a video file to begin.</div>
+      <video id="videoPlayer" controls playsinline preload="metadata"></video>
+
+      <div class="row wrap top-gap">
+        <label class="label-inline" for="subtitleSelect">Subtitles</label>
+        <select id="subtitleSelect">
+          <option value="">None</option>
+        </select>
+        <button id="loadSubtitleBtn" class="secondary">Load Subtitle</button>
+      </div>
+      <div id="subtitleHint" class="hint hidden"></div>
+    </section>
+
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
